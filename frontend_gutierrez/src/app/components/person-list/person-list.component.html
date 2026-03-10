@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Listado de Personas</h2>
+
+  <button class="btn btn-primary" (click)="create()">+ Crear Persona</button>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+
+  <table *ngIf="persons.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Fecha de Nacimiento</th>
+        <th>Puesto</th>
+        <th>Sueldo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let person of persons">
+        <td>{{ person.id }}</td>
+        <td>{{ person.nombre }}</td>
+        <td>{{ person.apellido }}</td>
+        <td>{{ person.fechaNacimiento }}</td>
+        <td>{{ person.puesto }}</td>
+        <td>{{ person.sueldo | currency:'COP' }}</td>
+        <td class="actions">
+          <button class="btn btn-edit" (click)="edit(person.id!)">Editar</button>
+          <button class="btn btn-delete" (click)="delete(person.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="persons.length === 0 && !message">No hay personas registradas.</p>
+</div>
